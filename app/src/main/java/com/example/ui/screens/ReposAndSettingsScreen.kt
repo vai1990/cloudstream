@@ -464,18 +464,18 @@ fun ReposAndSettingsScreen(
         AlertDialog(
             onDismissRequest = { showAddRepoDialog = false },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Add Declarative JSON Repository") },
+            title = { Text("Add JSON or M3U/M3U8 Source") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Enter an HTTPS URL pointing to a StreamVault JSON catalog manifest. Only declarative metadata is parsed—no external executable code is ever loaded.",
+                        text = "Paste an HTTPS URL for a declarative JSON catalog or an M3U / M3U8 playlist. Note: CloudStream .cs3 (.dex) binary plugin repos are blocked for Android security compliance.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedTextField(
                         value = repoUrl,
                         onValueChange = { repoUrl = it },
-                        label = { Text("https://example.com/catalog.json") },
+                        label = { Text("https://example.com/playlist.m3u8 or catalog.json") },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -506,19 +506,26 @@ fun ReposAndSettingsScreen(
         AlertDialog(
             onDismissRequest = { showSchemaDialog = false },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Declarative JSON Catalog Format") },
+            title = { Text("Supported Feed Formats (JSON & M3U)") },
             text = {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = ObsidianVoid,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = JsonRepoFetcher.SAMPLE_JSON_CATALOG,
-                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                        color = ElectricCyan,
-                        modifier = Modifier.padding(12.dp)
+                        text = "Supports declarative JSON feeds (items / streams / channels / array) and standard #EXTM3U / #EXTINF playlists. Compiled .cs3 (.dex) plugin repositories are not supported.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = ObsidianVoid,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = JsonRepoFetcher.SAMPLE_JSON_CATALOG,
+                            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                            color = ElectricCyan,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
                 }
             },
             confirmButton = {
