@@ -1,0 +1,6 @@
+{
+  "name": "StreamVault",
+  "description": "Modular media catalog hub and Media3 ExoPlayer streaming player with profiles, declarative JSON repositories, HLS/DASH/MP4 playback, subtitles, and watch history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
